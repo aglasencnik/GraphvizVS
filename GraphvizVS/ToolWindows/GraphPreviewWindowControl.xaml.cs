@@ -39,7 +39,7 @@ public partial class GraphPreviewWindowControl : UserControl
 
             var result = await Cli.Wrap(CommandLineHelper.GetEnginePath())
                 .WithArguments(flags)
-                .ExecuteBufferedAsync();
+                .ExecuteBufferedAsync(System.Text.Encoding.UTF8);
 
             if (!result.IsSuccess)
                 return;
